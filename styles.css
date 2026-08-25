@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #0f172a; /* Same modern slate dark-theme as your bot */
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+#cube-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* UI Container floating at the bottom center */
+#ui-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(30, 41, 59, 0.85); /* Semi-transparent dark slate */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 25px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto; /* Allow clicks on UI */
+    z-index: 10;
+}
+
+.ui-label {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Palette Row of Color Buttons */
+#palette {
+    display: flex;
+    gap: 15px;
+}
+
+.color-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.color-btn:hover {
+    transform: scale(1.15);
+}
+
+/* Highlight the active selected color button */
+.color-btn.active {
+    border-color: #38bdf8; /* Bright blue border */
+    transform: scale(1.2);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+/* Solve Button inside UI Container */
+#solve-btn {
+    background: #059669; /* Rich Emerald Green */
+    color: #ffffff;
+    border: none;
+    padding: 12px 35px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+#solve-btn:hover {
+    background: #10b981; /* Lighter emerald highlight */
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+#solve-btn:active {
+    transform: scale(0.97);
+}
+
+#scramble-btn {
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: background 0.2s, transform 0.2s;
+    flex-grow: 1;
+}
+
+#scramble-btn:hover {
+    background: #4b5563 !important;
+    transform: scale(1.03);
+}
+
+#scramble-btn:active {
+    transform: scale(0.97);
+}
+
+/* Floating Solution Steps Panel on the Left */
+#solution-container {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 280px;
+    background: rgba(30, 41, 59, 0.85); /* Semi-transparent dark slate */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 10;
+}
+
+.solution-header {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+/* Steps Preview Row (Badges) */
+#steps-preview {
+    display: flex;
+    gap: 8px;
+    overflow-x: hidden;
+    padding: 5px 0;
+}
+
+.step-badge {
+    background: #1e293b;
+    color: #94a3b8;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    min-width: 40px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Highlight the very next active step in bright emerald */
+.step-badge.active-next {
+    background: #059669;
+    color: #ffffff;
+    border-color: #10b981;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+/* Step controls button row */
+#step-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.step-btn {
+    flex: 1;
+    background: #374151;
+    color: #94a3b8;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.step-btn:hover {
+    background: #4b5563;
+}
+
+.step-btn.active {
+    background: #059669; /* Highlight Next in green */
+    color: #ffffff;
+}
+
+.step-btn.active:hover {
+    background: #10b981;
+}
+
+#step-tracker {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+}

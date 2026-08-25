@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Rubik's Cube Solver</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/cubejs/lib/cube.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cubejs/lib/solve.js"></script>
+</head>
+<body>
+    <!-- The 3D canvas where Three.js will render the Rubik's Cube -->
+    <canvas id="cube-canvas"></canvas>
+
+    <!-- Floating Solution Steps Panel -->
+    <div id="solution-container" style="display: none;">
+        <h2 class="solution-header">Solution Manual</h2>
+        <div id="steps-preview">
+            <!-- Next 5 steps will be dynamically injected here -->
+        </div>
+        <div id="step-controls">
+            <button id="prev-step-btn" class="step-btn">⬅ PREV</button>
+            <button id="next-step-btn" class="step-btn active">NEXT ➔</button>
+        </div>
+        <p id="step-tracker">Step 0 of 0</p>
+    </div>
+
+    <!-- Floating Color Palette UI -->
+    <div id="ui-container">
+        <div style="display: flex; gap: 10px; width: 100%;">
+            <button id="solve-btn">SOLVE CUBE ⚡</button>
+            <button id="scramble-btn" style="background: #374151;">SCRAMBLE 🌀</button>
+        </div>
+        <p class="ui-label">Select Color & Click Cube Face to Paint</p>
+        <div id="palette">
+            <button class="color-btn active" data-color="#b71c1c" style="background-color: #b71c1c;"></button> <!-- Red -->
+            <button class="color-btn" data-color="#e65100" style="background-color: #e65100;"></button> <!-- Orange -->
+            <button class="color-btn" data-color="#f5f5f5" style="background-color: #f5f5f5;"></button> <!-- White -->
+            <button class="color-btn" data-color="#ffd600" style="background-color: #ffd600;"></button> <!-- Yellow -->
+            <button class="color-btn" data-color="#00796b" style="background-color: #00796b;"></button> <!-- Green -->
+            <button class="color-btn" data-color="#0d47a1" style="background-color: #0d47a1;"></button> <!-- Blue -->
+        </div>
+    </div>
+
+    <!-- Modern Browser Import Map for Three.js -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <!-- Our Main JavaScript Orchestrator -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
